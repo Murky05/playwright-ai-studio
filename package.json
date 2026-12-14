@@ -1,0 +1,19 @@
+{
+  "name": "playwright-ai-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local Playwright Studio — record a browser flow and turn it into a Playwright test.",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server/index.mjs",
+    "check": "node --test server/codegen.test.mjs && node server/self-check.mjs",
+    "postinstall": "playwright install chromium"
+  },
+  "dependencies": {
+    "@playwright/test": "^1.66.0",
+    "playwright": "^1.66.0"
+  }
+}

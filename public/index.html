@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Playwright Studio</title>
+  <link rel="stylesheet" href="/studio.css">
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <div class="brand">
+        <span class="mark" aria-hidden="true"></span>
+        <div>
+          <strong>Playwright Studio</strong>
+          <span class="brand-sub">Record a flow, then run it</span>
+        </div>
+      </div>
+      <form id="nav-form" class="url-form">
+        <label class="sr" for="url">Page URL</label>
+        <input id="url" type="text" spellcheck="false" placeholder="https://example.com" autocomplete="off">
+        <button id="open" class="primary" type="submit">Open</button>
+      </form>
+      <div class="toolbar">
+        <label class="check"><input id="headed" type="checkbox"> Window</label>
+        <button id="record" type="button" aria-pressed="false">Record</button>
+        <button id="pick" type="button" aria-pressed="false">Pick</button>
+        <button id="close" type="button" hidden>Close</button>
+      </div>
+    </header>
+
+    <p id="banner" class="banner" hidden></p>
+    <p id="hint" class="hint">Open a URL or the demo app. Record is on as soon as the page opens.</p>
+
+    <div class="workspace">
+      <aside class="col steps-col">
+        <div class="col-head">
+          <h2>Steps</h2>
+          <button id="clear" type="button" class="text">Clear</button>
+        </div>
+        <div id="steps" class="steps"><p class="muted">No steps yet.</p></div>
+        <div class="assert-row">
+          <button id="assert-visible" type="button">Assert visible</button>
+          <button id="assert-text" type="button">Assert text</button>
+          <button id="assert-url" type="button">Assert URL</button>
+        </div>
+        <section id="pick-card" class="pick" hidden>
+          <div class="col-head">
+            <h2>Inspector</h2>
+            <span id="pick-meta" class="muted"></span>
+          </div>
+          <button id="pick-best" class="locator" type="button"></button>
+          <div id="alts" class="alts"></div>
+        </section>
+      </aside>
+
+      <section class="stage-wrap">
+        <div id="stage" class="stage" tabindex="0" aria-label="Browser page">
+          <img id="frame" alt="Live page" hidden>
+          <div id="empty" class="empty">
+            <h2>Open a page to start</h2>
+            <p>Clicks and typing on the page become a Playwright test. The demo is a small todo list with nothing to sign in to.</p>
+            <button id="demo" class="primary" type="button">Open demo todo</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="col editor-col">
+        <div class="tabs">
+          <button type="button" data-pane="script" class="is-on">Script</button>
+          <button type="button" data-pane="agents">Agents</button>
+          <span id="provider" class="pill">mock</span>
+        </div>
+
+        <div id="pane-script" class="pane">
+          <div class="script-bar">
+            <label class="sr" for="language">Language</label>
+            <select id="language">
+              <option value="typescript">TypeScript</option>
+              <option value="javascript">JavaScript</option>
+              <option value="python">Python</option>
+            </select>
+            <label class="sr" for="test-name">Test name</label>
+            <input id="test-name" type="text" value="recorded flow" maxlength="80">
+            <button id="copy" type="button">Copy</button>
+            <button id="download" type="button">Download</button>
+            <button id="reset" type="button" hidden>Reset</button>
+          </div>
+          <textarea id="script" spellcheck="false" aria-label="Generated Playwright script"></textarea>
+          <div class="run-bar">
+            <button id="replay" class="primary" type="button">Replay steps</button>
+            <button id="run" type="button">Run script</button>
+            <label class="check"><input id="run-headed" type="checkbox"> Show browser</label>
+          </div>
+          <p class="muted run-note">Replay uses the steps. Run starts a separate Playwright test from the script.</p>
+        </div>
+
+        <div id="pane-agents" class="pane" hidden>
+          <div class="agent-bar">
+            <label class="sr" for="agent">Agent</label>
+            <select id="agent">
+              <option value="planner">Planner</option>
+              <option value="generator">Generator</option>
+              <option value="healer">Healer</option>
+              <option value="chat">Chat</option>
+              <option value="framework">Framework</option>
+              <option value="pipeline">Planner then generator</option>
+            </select>
+            <select id="fw-action">
+              <option value="generate">Generate</option>
+              <option value="analyze">Analyze</option>
+              <option value="improve">Improve</option>
+            </select>
+            <button id="ai-run" class="primary" type="button">Ask</button>
+            <button id="use-script" type="button" hidden>Use as script</button>
+          </div>
+          <textarea id="ai-input" rows="6" placeholder="Describe the feature or paste a test plan."></textarea>
+          <input id="ai-error" type="text" placeholder="Failure message, if you have one" hidden>
+          <pre id="ai-output" class="output">Mock mode returns a sample until you save an API key below. Your text is not sent anywhere in mock mode.</pre>
+          <form id="settings" class="settings">
+            <h2>Model</h2>
+            <div class="settings-grid">
+              <label>Provider
+                <select id="settings-provider">
+                  <option value="mock">Mock, no key</option>
+                  <option value="claude">Claude</option>
+                  <option value="openai">OpenAI</option>
+                  <option value="gemini">Gemini</option>
+                </select>
+              </label>
+              <label>API key
+                <input id="settings-key" type="password" autocomplete="off" placeholder="Leave blank to keep the saved key">
+              </label>
+              <label>Model
+                <input id="settings-model" type="text" placeholder="Optional override">
+              </label>
+              <button type="submit">Save</button>
+            </div>
+            <p id="settings-note" class="muted"></p>
+          </form>
+        </div>
+
+        <pre id="runlog" class="log" aria-live="polite"></pre>
+      </section>
+    </div>
+  </div>
+  <div id="toast" class="toast" hidden></div>
+  <script src="/studio.js"></script>
+</body>
+</html>
