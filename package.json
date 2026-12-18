@@ -9,7 +9,7 @@
   },
   "scripts": {
     "start": "node server/index.mjs",
-    "check": "node --test server/codegen.test.mjs && node server/self-check.mjs",
+    "check": "node --test server/codegen.test.mjs server/locator.test.mjs utils/locator-utils.test.mjs utils/playwright-codegen.test.mjs utils/test-runner.test.mjs && node server/self-check.mjs",
     "postinstall": "playwright install chromium"
   },
   "dependencies": {
